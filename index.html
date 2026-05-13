@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mentory 목차</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #101010;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      height: 78px;
+      background: #24211f;
+      border-bottom: 3px solid #050505;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 42px;
+    }
+
+    .logo {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      text-shadow: 4px 4px 0 #000;
+    }
+
+    nav {
+      display: flex;
+      gap: 38px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    nav a {
+      color: #eee;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ffe35a;
+    }
+
+    .start-btn {
+      border: 2px solid #43ad32;
+      color: #5ee44b;
+      padding: 13px 23px;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .top {
+      height: 230px;
+      background: radial-gradient(circle at 15% 20%, rgba(255,226,72,.16), transparent 20%),
+                  radial-gradient(circle at 85% 20%, rgba(255,226,72,.16), transparent 20%),
+                  linear-gradient(180deg, #101010, #3b3015);
+      border-bottom: 24px solid #ffc52e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .top::before {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: #ffea66;
+      left: 50px;
+      top: 32px;
+      box-shadow: 160px 70px 0 #d4c558,
+                  430px 120px 0 #a69b4d,
+                  690px 40px 0 #ffe96a,
+                  980px 135px 0 #b9ad52,
+                  1280px 78px 0 #f8e65f;
+    }
+
+    .top h1 {
+      font-size: 64px;
+      color: #ffdf4c;
+      letter-spacing: 20px;
+      margin-bottom: 25px;
+      text-shadow: 5px 5px 0 #111;
+    }
+
+    .top p {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.7;
+    }
+
+    .search-area {
+      background: linear-gradient(180deg, #ffe978, #ffd849);
+      color: #111;
+      padding: 22px 24%;
+      font-weight: 900;
+    }
+
+    .search-box {
+      margin-top: 10px;
+      height: 66px;
+      background: #101010;
+      color: #cfcfcf;
+      border: 3px solid #333;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .list {
+      padding: 46px 42px 70px;
+      background: #101010;
+    }
+
+    .list h2 {
+      font-size: 30px;
+      margin-bottom: 34px;
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #2b2927;
+      border: 3px solid #3b3b3b;
+      padding: 14px;
+      text-decoration: none;
+      color: #fff;
+      min-height: 300px;
+      transition: 0.2s;
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ffdf4c;
+      box-shadow: 0 0 22px rgba(255,223,76,.22);
+    }
+
+    .thumb {
+      height: 132px;
+      border: 2px solid #111;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+      text-shadow: 3px 3px 0 #000;
+    }
+
+    .t1 { background: linear-gradient(135deg, #397bf0, #7fd36d); }
+    .t2 { background: linear-gradient(135deg, #812da0, #d766f2); }
+    .t3 { background: linear-gradient(135deg, #1a1a1a, #c7b654); }
+    .t4 { background: linear-gradient(135deg, #8a30ff, #3d95ff); }
+    .t5 { background: linear-gradient(135deg, #ff852b, #ffd65a); }
+
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: #111;
+      border: 1px solid #444;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      margin-top: 12px;
+    }
+
+    .free {
+      color: #78ef44;
+      font-size: 19px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 15px 26px;
+      border: 3px solid #55c63f;
+      color: #6af04c;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    @media (max-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .search-area {
+        padding: 22px 12%;
+      }
+    }
+
+    @media (max-width: 800px) {
+      header {
+        heigaht: auto;
+        flex-direction: column;
+        gap: 18px;
+        padding: 20px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .top h1 {
+        font-size: 44px;
+        letter-spacing: 12px;
+      }
+
+      .top p {
+        font-size: 15px;
+      }
+
+      .search-area {
+        padding: 22px 18px;
+      }
+
+      .list {
+        padding: 34px 18px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MENTORY</div>
+    <nav>
+      <a href="index.html">팀 소개</a>
+      <a href="contents.html">목차</a>
+      <a href="#item">아이템</a>
+      <a href="#tour">관광투어</a>
+      <a href="#support">지원</a>
+    </nav>
+    <a class="start-btn" href="index.html">처음으로 〉</a>
+  </header>
+
+  <section class="top">
+    <div>
+      <h1>목 차</h1>
+      <p>Mentory 프로젝트의 핵심 내용을 확인하세요.<br>팀 소개, 아이템, 관광투어, 기대효과를 한눈에 볼 수 있습니다!</p>
+    </div>
+  </section>
+
+  <section class="search-area">
+    <p>검색</p>
+    <div class="search-box">⌕ Mentory 목차 검색</div>
+  </section>
+
+  <section class="list">
+    <h2>가장 중요한 발표 목차</h2>
+
+    <div class="grid">
+      <a class="card" href="index.html">
+        <div class="thumb t1">👥</div>
+        <h3>1. 팀 소개</h3>
+        <div class="tags">
+          <span class="tag">멘토리</span>
+          <span class="tag">팀원</span>
+        </div>
+        <div class="bottom"><span>⭐ 4.9</span><span class="free">무료</span></div>
+      </a>
+
+      <a class="card" id="item" href="#">
+        <div class="thumb t2">💡</div>
+        <h3>2. 아이템 소개</h3>
+        <div class="tags">
+          <span class="tag">NFC</span>
+          <span class="tag">관광</span>
+        </div>
+        <div class="bottom"><span>⭐ 4.8</span><span class="free">무료</span></div>
+      </a>
+
+      <a class="card" id="tour" href="#">
+        <div class="thumb t3">🗺️</div>
+        <h3>3. 관광투어</h3>
+        <div class="tags">
+          <span class="tag">부산</span>
+          <span class="tag">코스</span>
+        </div>
+        <div class="bottom"><span>⭐ 4.7</span><span class="free">무료</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb t4">🎁</div>
+        <h3>4. 굿즈 구성</h3>
+        <div class="tags">
+          <span class="tag">키링</span>
+          <span class="tag">기념품</span>
+        </div>
+        <div class="bottom"><span>⭐ 4.6</span><span class="free">무료</span></div>
+      </a>
+
+      <a class="card" href="#">
+        <div class="thumb t5">🚀</div>
+        <h3>5. 기대효과</h3>
+        <div class="tags">
+          <span class="tag">발전</span>
+          <span class="tag">확장</span>
+        </div>
+        <div class="bottom"><span>⭐ 4.9</span><span class="free">무료</span></div>
+      </a>
+    </div>
+
+    <a class="back" href="index.html">〈 메인으로 돌아가기</a>
+  </section>
+</body>
+</html>
